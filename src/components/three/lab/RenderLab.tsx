@@ -242,7 +242,7 @@ function HeroPoster({ mobile }: { mobile: boolean }) {
       <pointLight position={[0, 1.5, 3]} color="#a855f7" intensity={6} distance={14} decay={1.4} />
       <directionalLight position={[4, 6, 5]} intensity={1.1} />
       <directionalLight position={[-6, 2, -4]} intensity={1.6} color="#8b3fd1" />
-      <ContactShadows position={[0, -1.15, 0]} opacity={0.38} scale={14} blur={2.6} far={3} resolution={1024} color="#2a1840" />
+      <ContactShadows position={[0, -1.15, 0]} opacity={0.32} scale={11} blur={2.6} far={3} resolution={1024} color="#24123a" />
     </>
   );
 }

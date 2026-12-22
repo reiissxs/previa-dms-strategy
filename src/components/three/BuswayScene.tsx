@@ -174,12 +174,18 @@ function Rig({ mobile, showCallouts }: { mobile: boolean; showCallouts: boolean 
 
 function ReadySignal({ onReady }: { onReady?: () => void }) {
   const done = useRef(false);
-  useFrame(() => {
-    if (!done.current) {
-      done.current = true;
-      requestAnimationFrame(() => onReady?.());
-    }
-  });
+  const fire = () => {
+    if (done.current) return;
+    done.current = true;
+    requestAnimationFrame(() => onReady?.());
+  };
+  useFrame(fire);
+  // Garantia: se o primeiro quadro atrasar, o pôster estático sai mesmo assim
+  useEffect(() => {
+    const id = setTimeout(fire, 1200);
+    return () => clearTimeout(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   return null;
 }
 

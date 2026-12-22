@@ -126,7 +126,7 @@ export function HeroExperience() {
         >
           <div className="absolute bottom-[4%] left-1/2 w-[118%] -translate-x-1/2 md:bottom-auto md:left-auto md:right-[-4%] md:top-1/2 md:w-[66%] md:translate-x-0 md:-translate-y-1/2">
             <Image
-              src="/images/hero-busway.png"
+              src="/images/hero-busway-v2.png"
               alt="Ilustração de barramento blindado em alumínio com condutores de cobre"
               width={1033}
               height={614}
