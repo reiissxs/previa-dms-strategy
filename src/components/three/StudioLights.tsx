@@ -5,7 +5,7 @@ import { Environment, Lightformer } from "@react-three/drei";
 export function StudioEnvironment({ resolution = 256, tone = "dark" }: { resolution?: number; tone?: "dark" | "light" }) {
   return (
     <Environment resolution={resolution} frames={1} background={false}>
-      <color attach="background" args={[tone === "light" ? "#625f6b" : "#18161d"]} />
+      <color attach="background" args={[tone === "light" ? "#45424d" : "#18161d"]} />
       {/* softbox superior amplo */}
       <Lightformer form="rect" intensity={2.2} position={[0, 6, 0]} rotation-x={Math.PI / 2} scale={[14, 5, 1]} />
       {/* réguas laterais (reflexos longos e nítidos no alumínio) */}

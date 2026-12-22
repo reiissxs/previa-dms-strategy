@@ -99,17 +99,18 @@ export function createMaterials(quality: "high" | "low" = "high") {
   const brushed = getBrushedTexture();
   const high = quality === "high";
 
+  // Alumínio extrudado escovado: reflexos alongados (anisotropia) e leve variação
   const aluminum = new THREE.MeshPhysicalMaterial({
-    color: new THREE.Color("#e6e9ed"),
+    color: new THREE.Color("#dfe3e8"),
     metalness: 1,
-    roughness: 0.24,
+    roughness: 0.3,
     roughnessMap: brushed,
     bumpMap: brushed,
-    bumpScale: 0.35,
-    clearcoat: high ? 0.35 : 0,
-    clearcoatRoughness: 0.28,
-    anisotropy: high ? 0.55 : 0,
-    envMapIntensity: 1.35,
+    bumpScale: 0.12,
+    clearcoat: high ? 0.15 : 0,
+    clearcoatRoughness: 0.4,
+    anisotropy: high ? 0.85 : 0.4,
+    envMapIntensity: 1.25,
   });
 
   const aluminumDark = new THREE.MeshPhysicalMaterial({
@@ -123,9 +124,10 @@ export function createMaterials(quality: "high" | "low" = "high") {
   });
 
   const copper = new THREE.MeshPhysicalMaterial({
-    color: new THREE.Color("#f0a06a"),
+    color: new THREE.Color("#ee9a68"),
     metalness: 1,
-    roughness: 0.3,
+    roughness: 0.26,
+    roughnessMap: brushed,
     clearcoat: high ? 0.5 : 0,
     clearcoatRoughness: 0.18,
     envMapIntensity: 1.15,
@@ -162,5 +164,13 @@ export function createMaterials(quality: "high" | "low" = "high") {
     clearcoatRoughness: 0.12,
   });
 
-  return { aluminum, aluminumDark, copper, insulation, polymer, steel, accent };
+  // Frisos sombreados das nervuras (simula a oclusão das canaletas do perfil)
+  const groove = new THREE.MeshStandardMaterial({ color: new THREE.Color("#59606a"), metalness: 0.9, roughness: 0.5, envMapIntensity: 0.6 });
+  // Tampa pintada das janelas de derivação (pintura eletrostática cinza)
+  const paint = new THREE.MeshPhysicalMaterial({ color: new THREE.Color("#a9aaa8"), metalness: 0.05, roughness: 0.62, clearcoat: high ? 0.2 : 0, clearcoatRoughness: 0.6, envMapIntensity: 0.35 });
+  const rubber = new THREE.MeshStandardMaterial({ color: new THREE.Color("#111014"), metalness: 0, roughness: 0.85 });
+  const sticker = new THREE.MeshStandardMaterial({ color: new THREE.Color("#f2c218"), metalness: 0, roughness: 0.55 });
+  const hole = new THREE.MeshBasicMaterial({ color: new THREE.Color("#120b08") });
+
+  return { aluminum, aluminumDark, copper, insulation, polymer, steel, accent, groove, paint, rubber, sticker, hole };
 }

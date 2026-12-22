@@ -13,6 +13,7 @@ function FrameLimiter({ fps }: { fps: number }) {
   return null;
 }
 import { ContactShadows } from "@react-three/drei";
+import { EffectComposer, N8AO, SMAA } from "@react-three/postprocessing";
 import { BuswayModel, BUSWAY, type BuswayHandle } from "./BuswayModel";
 import { StudioEnvironment } from "./StudioLights";
 import { Callout } from "./Callout";
@@ -45,7 +46,7 @@ const DESKTOP: Key[] = [
 
 /* Roteiro reduzido — mobile */
 const MOBILE: Key[] = [
-  { p: 0.0, pos: [0.35, -3.35, 0], rot: [0.36, -0.86, 0.02], cam: [0, 0.6, 13.5], tgt: [0, -0.3, 0], explode: 0, energy: 0 },
+  { p: 0.0, pos: [-0.75, -2.2, 0], rot: [0.42, -0.95, 0.06], cam: [0, 0.6, 9.8], tgt: [0, -0.3, 0], explode: 0, energy: 0 },
   { p: 0.18, pos: [0, 0, 0], rot: [0.32, -0.7, 0], cam: [0, 0.6, 12], tgt: [0, 0, 0], explode: 0, energy: 0 },
   { p: 0.34, pos: [0, 0, 0], rot: [0.5, 0.75, 0], cam: [0, 0.7, 11], tgt: [0, 0, 0], explode: 0, energy: 0 },
   { p: 0.56, pos: [0, 0, 0], rot: [0.6, -0.95, 0], cam: [0, 0.8, 14.5], tgt: [0, 0.1, 0], explode: 1, energy: 0 },
@@ -208,7 +209,13 @@ export default function BuswayScene({ mobile, active, onReady }: SceneProps) {
         <StudioEnvironment resolution={mobile ? 128 : 256} tone="light" />
         <Rig mobile={mobile} showCallouts={!mobile} />
         {!mobile && (
-          <ContactShadows position={[0, -1.15, 0]} opacity={0.38} scale={14} blur={2.6} far={3} resolution={512} color="#2a1840" frames={Infinity} />
+          <ContactShadows position={[0, -1.15, 0]} opacity={0.32} scale={11} blur={2.6} far={3} resolution={512} color="#24123a" frames={Infinity} />
+        )}
+        {!mobile && (
+          <EffectComposer multisampling={0} enableNormalPass={false}>
+            <N8AO aoRadius={0.35} distanceFalloff={0.6} intensity={2.2} quality="medium" halfRes color="#1a1022" />
+            <SMAA />
+          </EffectComposer>
         )}
         <ReadySignal onReady={onReady} />
         {mobile && active && <FrameLimiter fps={30} />}

@@ -112,6 +112,14 @@ export const BuswayModel = forwardRef<BuswayHandle, Props>(function BuswayModel(
         {[-0.22, 0.22].map((z) => (
           <mesh key={z} position={[0, t / 2 + 0.006, z]} geometry={roundedBox(plateLen - 0.12, 0.014, 0.05, 0.006, 2)} material={m.aluminum} />
         ))}
+        {/* rebites de fixação ao longo das bordas */}
+        {[-0.4, 0.4].flatMap((z) =>
+          Array.from({ length: 10 }, (_, k) => -L / 2 + 0.25 + k * 0.52).filter((x) => Math.abs(x - jointX) > 0.25).map((x) => (
+            <mesh key={`${z}${x}`} position={[x, t / 2 + 0.004, z]} material={m.steel}>
+              <sphereGeometry args={[0.016, 12, 6, 0, Math.PI * 2, 0, Math.PI / 2]} />
+            </mesh>
+          )),
+        )}
       </group>
 
       {/* tampa inferior */}
@@ -119,15 +127,36 @@ export const BuswayModel = forwardRef<BuswayHandle, Props>(function BuswayModel(
         <mesh geometry={roundedBox(plateLen, t, W, 0.018, seg)} material={m.aluminum} receiveShadow castShadow />
       </group>
 
-      {/* laterais com aletas */}
+      {/* laterais: perfil extrudado com nervuras + janelas de derivação */}
       {[-1, 1].map((s) => (
         <group key={`side${s}`} {...reg({ base: [0, 0, s * (W / 2 - halfT)], off: [0, 0, s * 0.62], delay: 0.06 })}>
           <mesh geometry={roundedBox(plateLen - 0.004, sideH + 0.002, t, 0.016, seg)} material={m.aluminum} castShadow />
-          {[-0.15, 0, 0.15].map((y) => (
-            <mesh key={y} position={[0, y, s * (t / 2 + 0.014)]} geometry={roundedBox(plateLen - 0.1, 0.03, 0.028, 0.01, 2)} material={m.aluminumDark} />
+          {/* nervuras do perfil, separadas por canaletas sombreadas */}
+          {[-0.2, -0.1, 0.1, 0.2].map((y) => (
+            <mesh key={y} position={[0, y, s * (t / 2 + 0.012)]} geometry={roundedBox(plateLen - 0.06, 0.05, 0.024, 0.008, 2)} material={m.aluminum} />
+          ))}
+          {[-0.15, 0.15].map((y) => (
+            <mesh key={`g${y}`} position={[0, y, s * (t / 2 + 0.002)]} geometry={roundedBox(plateLen - 0.06, 0.03, 0.004, 0.001, 1)} material={m.groove} />
+          ))}
+          {/* janelas de derivação (plug-in) com tampa, vedação e parafusos */}
+          {[0.15, 1.35].map((x) => (
+            <group key={`tap${x}`} position={[x, 0, s * (t / 2 + 0.026)]}>
+              <mesh geometry={roundedBox(0.48, 0.27, 0.014, 0.012, 2)} material={m.rubber} />
+              <mesh position={[0, 0, s * 0.012]} geometry={roundedBox(0.46, 0.25, 0.018, 0.02, 3)} material={m.paint} castShadow />
+              {[-0.19, 0.19].map((sx) => (
+                <group key={sx} position={[sx, 0, s * 0.024]} rotation={[s * Math.PI / 2, 0, 0]}>
+                  <Hex r={0.016} h={0.012} material={m.steel} />
+                </group>
+              ))}
+              {/* etiqueta de risco elétrico */}
+              <mesh position={[-0.12, 0.04, s * 0.0225]} rotation={[0, s > 0 ? 0 : Math.PI, Math.PI / 2]}>
+                <circleGeometry args={[0.042, 3]} />
+                <primitive object={m.sticker} attach="material" />
+              </mesh>
+            </group>
           ))}
           {/* filete de identidade */}
-          <mesh position={[L / 2 - 0.62, 0.075, s * (t / 2 + 0.003)]} geometry={roundedBox(0.5, 0.012, 0.006, 0.003, 1)} material={m.accent} />
+          <mesh position={[L / 2 - 0.62, 0, s * (t / 2 + 0.026)]} geometry={roundedBox(0.5, 0.012, 0.006, 0.003, 1)} material={m.accent} />
         </group>
       ))}
 
@@ -191,14 +220,20 @@ export const BuswayModel = forwardRef<BuswayHandle, Props>(function BuswayModel(
       {bars.map((z, i) => (
         <group key={`bar${i}`} {...reg({ base: [0, 0, z], off: [0.18, 0, z * 1.25], delay: 0.3 })}>
           {/* cobre */}
-          <mesh position={[barCenterX, 0, 0]} geometry={roundedBox(barLen, 0.4, 0.052, 0.014, seg)} material={m.copper} castShadow />
+          <mesh position={[barCenterX, 0, 0]} geometry={roundedBox(barLen, 0.38, 0.044, 0.012, seg)} material={m.copper} castShadow />
+          {/* furos de conexão na ponta exposta */}
+          {[-0.09, 0.09].map((y) => (
+            <mesh key={y} position={[L / 2 + 0.24, y, 0]} rotation={[Math.PI / 2, 0, 0]} material={m.hole}>
+              <cylinderGeometry args={[0.028, 0.028, 0.047, 20]} />
+            </mesh>
+          ))}
           {/* fluxo de energia (conceitual) */}
           <mesh position={[barCenterX, 0, 0]} geometry={roundedBox(barLen + 0.01, 0.445, 0.08, 0.03, 2)} material={pulseMats[i]} renderOrder={2} />
         </group>
       ))}
       {bars.map((z, i) => (
-        <group key={`ins${i}`} {...reg({ base: [-0.06, 0, z], off: [-0.45, 0, z * 1.25], delay: 0.36 })}>
-          <mesh geometry={roundedBox(L - 0.08, 0.43, 0.068, 0.02, seg)} material={m.insulation} />
+        <group key={`ins${i}`} {...reg({ base: [0.03, 0, z], off: [-0.45, 0, z * 1.25], delay: 0.36 })}>
+          <mesh geometry={roundedBox(L + 0.1, 0.41, 0.06, 0.02, seg)} material={m.insulation} />
         </group>
       ))}
 
