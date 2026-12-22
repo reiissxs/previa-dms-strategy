@@ -13,7 +13,6 @@ function FrameLimiter({ fps }: { fps: number }) {
   return null;
 }
 import { ContactShadows } from "@react-three/drei";
-import { EffectComposer, N8AO, SMAA } from "@react-three/postprocessing";
 import { BuswayModel, BUSWAY, type BuswayHandle } from "./BuswayModel";
 import { StudioEnvironment } from "./StudioLights";
 import { Callout } from "./Callout";
@@ -210,12 +209,6 @@ export default function BuswayScene({ mobile, active, onReady }: SceneProps) {
         <Rig mobile={mobile} showCallouts={!mobile} />
         {!mobile && (
           <ContactShadows position={[0, -1.15, 0]} opacity={0.32} scale={11} blur={2.6} far={3} resolution={512} color="#24123a" frames={Infinity} />
-        )}
-        {!mobile && (
-          <EffectComposer multisampling={0} enableNormalPass={false}>
-            <N8AO aoRadius={0.35} distanceFalloff={0.6} intensity={2.2} quality="medium" halfRes color="#1a1022" />
-            <SMAA />
-          </EffectComposer>
         )}
         <ReadySignal onReady={onReady} />
         {mobile && active && <FrameLimiter fps={30} />}
