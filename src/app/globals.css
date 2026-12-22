@@ -594,3 +594,8 @@ html:not(.js) .diff-item .diff-title {
 }
 
 }
+
+/* Pôster do hero: escondido quando há JS (o 3D assume); volta só como fallback sem WebGL */
+html.js .hero-poster:not(.is-fallback) {
+  display: none;
+}

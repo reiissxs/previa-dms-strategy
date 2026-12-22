@@ -119,10 +119,10 @@ export function HeroExperience() {
           <div className="tech-grid absolute inset-0 opacity-60" />
         </div>
 
-        {/* Pôster estático (também fallback sem WebGL) */}
+        {/* Pôster estático: só aparece sem JavaScript ou sem WebGL (com JS, o 3D entra com fade) */}
         <div
-          aria-hidden={show3D}
-          className={`pointer-events-none absolute inset-0 transition-opacity duration-700 ${show3D && sceneReady ? "opacity-0" : "opacity-100"}`}
+          aria-hidden={webgl !== "no"}
+          className={`hero-poster pointer-events-none absolute inset-0 ${webgl === "no" ? "is-fallback" : ""}`}
         >
           <div className="absolute bottom-[4%] left-1/2 w-[118%] -translate-x-1/2 md:bottom-auto md:left-auto md:right-[-4%] md:top-1/2 md:w-[66%] md:translate-x-0 md:-translate-y-1/2">
             <Image
@@ -130,7 +130,6 @@ export function HeroExperience() {
               alt="Ilustração de barramento blindado em alumínio com condutores de cobre"
               width={1033}
               height={614}
-              priority
               sizes="(max-width: 767px) 118vw, 66vw"
               className="h-auto w-full"
             />
@@ -139,7 +138,7 @@ export function HeroExperience() {
 
         {/* Cena 3D persistente */}
         {show3D && (
-          <div className="absolute inset-0">
+          <div className={`absolute inset-0 transition-opacity duration-700 ${sceneReady ? "opacity-100" : "opacity-0"}`}>
             <BuswayScene mobile={mobile} active={inView} onReady={() => setSceneReady(true)} />
           </div>
         )}
