@@ -85,8 +85,8 @@ export function Solutions() {
                       <div className="pb-9 pl-12 md:pl-16">
                         {/* imagem integrada (mobile/tablet) */}
                         <div className="relative mb-6 aspect-[16/10] overflow-hidden rounded-[4px] lg:hidden">
-                          <Image src={s.image.src} alt={s.image.alt} fill sizes="100vw" className="object-cover" />
-                          <span className="tech-label absolute bottom-3 left-3 text-white/70">Imagem ilustrativa</span>
+                          <Image src={s.image.src} alt={s.image.alt} fill sizes="100vw" className="object-cover" style={s.image.position ? { objectPosition: s.image.position } : undefined} />
+                          <span className="tech-label absolute bottom-3 left-3 text-white/70">{s.illustrative ? "Imagem ilustrativa" : "Registro de obra"}</span>
                         </div>
                         <p className="max-w-[30rem] text-[length:var(--text-lead)] leading-relaxed text-white/70">{s.description}</p>
                         <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
@@ -130,7 +130,7 @@ export function Solutions() {
                       fill
                       sizes="40vw"
                       className="object-cover transition-transform duration-[1600ms] ease-[var(--ease-out-expo)]"
-                      style={{ transform: i === active ? "scale(1)" : "scale(1.12)" }}
+                      style={{ transform: i === active ? "scale(1)" : "scale(1.12)", objectPosition: s.image.position }}
                     />
                   </div>
                 ))}
@@ -150,7 +150,7 @@ export function Solutions() {
                   </span>
                   <span className="tech-label mb-3 text-white/60">/ 03</span>
                 </div>
-                <span className="tech-label absolute right-6 top-6 z-[4] text-white/55">Imagem ilustrativa</span>
+                <span className="tech-label absolute right-6 top-6 z-[4] text-white/55">{current.illustrative ? "Imagem ilustrativa" : "Registro de obra"}</span>
               </div>
               <div className="mt-5 flex items-center justify-between text-xs text-white/55">
                 <span className="tech-label">{current.title}</span>

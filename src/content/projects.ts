@@ -1,12 +1,10 @@
 /**
  * Galeria de obras.
  *
- * IMPORTANTE: os itens abaixo NÃO são obras da DMS Strategy. São exemplos de
- * aplicação típica do barramento blindado, ilustrados com renderizações 3D
- * próprias do site (`illustrative: true`).
- *
- * Para publicar obras reais, substitua cada item pelos dados confirmados
- * (nome, localização, serviço) e fotos autorizadas, e defina `illustrative: false`.
+ * Itens com `illustrative: false` são registros reais de trabalhos da DMS
+ * Strategy (fotos enviadas pelo responsável). Itens com `illustrative: true`
+ * são aplicações típicas ilustradas com renderizações 3D e aparecem marcados
+ * como "Imagem ilustrativa"; remova-os à medida que novas fotos reais chegarem.
  */
 export type Project = {
   id: string;
@@ -14,12 +12,47 @@ export type Project = {
   location: string;
   service: string;
   summary: string;
-  cover: { src: string; alt: string };
+  cover: { src: string; alt: string; position?: string };
   gallery: { src: string; alt: string }[];
   illustrative: boolean;
 };
 
 export const projects: Project[] = [
+  {
+    id: "execucao-barramento",
+    title: "Instalação de barramento blindado",
+    location: "Registro de obra",
+    service: "Execução",
+    summary:
+      "Linhas de barramento blindado instaladas junto ao teto e conexão das derivações ao quadro de distribuição, com identificação das fases (R, S, T, N).",
+    cover: {
+      src: "/images/obras/dms-execucao-01.jpg",
+      alt: "Linhas de barramento blindado instaladas no teto de uma obra, com nível a laser",
+      position: "50% 22%",
+    },
+    gallery: [
+      { src: "/images/obras/dms-execucao-01.jpg", alt: "Linhas de barramento blindado instaladas no teto de uma obra" },
+      { src: "/images/obras/dms-execucao-02.jpg", alt: "Caixa de derivação do barramento conectada ao quadro de distribuição, com fases identificadas" },
+    ],
+    illustrative: false,
+  },
+  {
+    id: "manutencao-quadro",
+    title: "Manutenção em quadro elétrico",
+    location: "Registro de obra",
+    service: "Manutenção",
+    summary:
+      "Intervenção de manutenção em quadro alimentado por barramento blindado, com instrumento de medição em campo.",
+    cover: {
+      src: "/images/obras/dms-manutencao-01.jpg",
+      alt: "Quadro elétrico aberto alimentado por barramento blindado, com instrumento de medição sobre o quadro",
+      position: "50% 40%",
+    },
+    gallery: [
+      { src: "/images/obras/dms-manutencao-01.jpg", alt: "Quadro elétrico em manutenção, alimentado por barramento blindado" },
+    ],
+    illustrative: false,
+  },
   {
     id: "edificios-corporativos",
     title: "Edifícios corporativos",

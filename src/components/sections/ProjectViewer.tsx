@@ -84,7 +84,7 @@ export function ProjectViewer({ project, onClose }: { project: Project | null; o
               style={{ opacity: i === slide ? 1 : 0, transform: i === slide ? "scale(1)" : "scale(1.06)" }}
               aria-hidden={i !== slide}
             >
-              <Image src={g.src} alt={g.alt} fill sizes="(max-width:1024px) 100vw, 70vw" className="object-cover" />
+              <Image src={g.src} alt={g.alt} fill sizes="(max-width:1024px) 100vw, 70vw" className={shown.illustrative ? "object-cover" : "object-contain"} />
             </div>
           ))}
           <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,rgba(8,7,11,0.5),transparent_30%,transparent_70%,rgba(8,7,11,0.6))]" />

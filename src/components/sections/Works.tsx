@@ -118,6 +118,7 @@ export function Works() {
             fill
             sizes="(max-width: 1024px) 84vw, 62vw"
             draggable={false}
+            style={p.cover.position ? { objectPosition: p.cover.position } : undefined}
             className="object-cover transition-transform duration-[1400ms] ease-[var(--ease-out-expo)] group-hover:scale-[1.045]"
           />
           <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,rgba(8,7,11,0.0)_45%,rgba(8,7,11,0.8))]" />
@@ -154,7 +155,7 @@ export function Works() {
             </h2>
           </div>
           <p className="max-w-[26rem] text-sm leading-relaxed text-grafite/60" data-reveal="fade">
-            Aplicações típicas de barramento blindado, representadas por imagens ilustrativas. Em breve, este espaço reunirá registros reais das obras executadas pela DMS Strategy.
+            Registros de trabalhos executados pela DMS Strategy em campo, ao lado de aplicações típicas de barramento blindado representadas por imagens ilustrativas (identificadas).
           </p>
         </div>
       </RevealScope>
