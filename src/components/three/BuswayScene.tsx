@@ -45,7 +45,7 @@ const DESKTOP: Key[] = [
 
 /* Roteiro reduzido — mobile */
 const MOBILE: Key[] = [
-  { p: 0.0, pos: [-0.75, -2.2, 0], rot: [0.42, -0.95, 0.06], cam: [0, 0.6, 9.8], tgt: [0, -0.3, 0], explode: 0, energy: 0 },
+  { p: 0.0, pos: [-0.05, -2.85, 0], rot: [0.36, -0.86, 0.02], cam: [0, 0.6, 13.5], tgt: [0, -0.3, 0], explode: 0, energy: 0 },
   { p: 0.18, pos: [0, 0, 0], rot: [0.32, -0.7, 0], cam: [0, 0.6, 12], tgt: [0, 0, 0], explode: 0, energy: 0 },
   { p: 0.34, pos: [0, 0, 0], rot: [0.5, 0.75, 0], cam: [0, 0.7, 11], tgt: [0, 0, 0], explode: 0, energy: 0 },
   { p: 0.56, pos: [0, 0, 0], rot: [0.6, -0.95, 0], cam: [0, 0.8, 14.5], tgt: [0, 0.1, 0], explode: 1, energy: 0 },
