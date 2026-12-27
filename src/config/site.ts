@@ -34,10 +34,14 @@ export const siteConfig = {
     // PENDENTE: endereço, cidade/UF de atuação, horário de atendimento.
   },
 
-  /** Clientes confirmados (fonte: Instagram oficial). */
+  /** Clientes e parceiros informados pelo responsável (logos dos perfis oficiais no Instagram). */
   clients: [
-    { name: "CCR", wordmark: "CCR" },
-    { name: "Rocontec", wordmark: "Rocontec" },
+    { name: "Rocontec Construções", logo: "/images/parceiros/rocontec.webp" },
+    { name: "ConstruCompany", logo: "/images/parceiros/construcompany.webp" },
+    { name: "Libercon Engenharia", logo: "/images/parceiros/libercon.webp" },
+    { name: "CCR Engenharia", logo: "/images/parceiros/ccr.webp" },
+    { name: "P4 Engenharia", logo: "/images/parceiros/p4.webp" },
+    { name: "REM Construtora", logo: "/images/parceiros/rem.webp" },
   ],
 
   nav: [
