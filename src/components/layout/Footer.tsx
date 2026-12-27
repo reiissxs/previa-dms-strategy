@@ -25,8 +25,9 @@ export function Footer() {
           <div className="md:col-span-4">
             <Logo tone="light" className="h-10 w-auto" />
             <p className="mt-6 max-w-[18rem] text-sm leading-relaxed text-white/45">
-              Engenharia elétrica especializada em barramentos blindados. Execução, manutenção e comissionamento.
+              {siteConfig.slogan}
             </p>
+            <p className="tech-label mt-4 text-white/40">{siteConfig.motto}</p>
           </div>
           <nav aria-label="Rodapé — institucional" className="md:col-span-2 md:col-start-6">
             <p className="tech-label mb-5 text-white/55">Navegação</p>
@@ -58,7 +59,7 @@ export function Footer() {
               </li>
               {hasWhatsApp && (
                 <li>
-                  <a href={getDirectContactHref()} target="_blank" rel="noopener noreferrer" className="link-line text-white/70 hover:text-white">WhatsApp</a>
+                  <a href={getDirectContactHref()} target="_blank" rel="noopener noreferrer" className="link-line text-white/70 hover:text-white">WhatsApp {siteConfig.contact.phoneDisplay}</a>
                 </li>
               )}
               {siteConfig.contact.email && (
@@ -74,7 +75,7 @@ export function Footer() {
         </div>
 
         <div className="mt-20 flex flex-col gap-6 border-t border-white/10 py-8 text-xs text-white/55 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {year} {siteConfig.name}. Todos os direitos reservados.</p>
+          <p>© {year} {siteConfig.legalName} Todos os direitos reservados.</p>
           <div className="flex items-center gap-6">
             <a href="/politica-de-privacidade" className="link-line hover:text-white">Política de privacidade</a>
             <button

@@ -6,18 +6,21 @@
 
 const digits = (v?: string) => (v ?? "").replace(/\D/g, "");
 
-const whatsappNumber = digits(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER);
-const contactEmail = (process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "").trim();
+// Dados oficiais (portfólio institucional 2026). Variáveis de ambiente, se definidas, têm prioridade.
+const whatsappNumber = digits(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER) || "5511978861876";
+const contactEmail = (process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "").trim() || "dms.inovacao@gmail.com";
 
 export const siteConfig = {
   name: "DMS Strategy",
-  legalName: "DMS Strategy", // PENDENTE: razão social
+  legalName: "DMS Strategy Inovação & Qualidade Ltda.",
   tagline: "Barramento blindado",
+  motto: "Inovação & Qualidade",
+  slogan: "Solucionando o presente, planejando o futuro.",
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, ""),
   locale: "pt_BR",
   title: "DMS Strategy | Especialistas em Barramento Blindado",
   description:
-    "Execução, manutenção e comissionamento de barramentos blindados para projetos de infraestrutura elétrica. Conheça a DMS Strategy.",
+    "Montagem, manutenção, inspeção, ensaios e comissionamento de barramentos blindados. Experiência multimarcas e controle técnico do componente ao relatório.",
   segment: "Engenharia elétrica especializada em barramentos blindados (Busway)",
 
   social: {
@@ -30,6 +33,7 @@ export const siteConfig = {
   contact: {
     /** Apenas dígitos com DDI + DDD. Vazio = não configurado. */
     whatsapp: whatsappNumber,
+    phoneDisplay: "(11) 97886-1876",
     email: contactEmail,
     // PENDENTE: endereço, cidade/UF de atuação, horário de atendimento.
   },
@@ -42,6 +46,25 @@ export const siteConfig = {
     { name: "CCR Engenharia", logo: "/images/parceiros/ccr.webp" },
     { name: "P4 Engenharia", logo: "/images/parceiros/p4.webp" },
     { name: "REM Construtora", logo: "/images/parceiros/rem.webp" },
+    { name: "MMA Instalações", logo: null, monogram: "MMA" },
+    { name: "Sanhidrel Engekit", logo: null, monogram: "SE" },
+  ] as { name: string; logo: string | null; monogram?: string }[],
+
+  /** Fabricantes com experiência de campo (montagem de diferentes marcas). */
+  manufacturers: ["XBAR System", "Helzin", "Novemp", "Grupo GIMI", "Maxbar", "Vepan"],
+
+  /** Obras e frentes citadas no histórico da DMS (portfólio 2026). */
+  workHistory: [
+    "Baronesa",
+    "Alameda Itu",
+    "YAP Pinheiros",
+    "Esquina Jardim",
+    "Praça Mooca",
+    "Angélica",
+    "ISA Brooklin",
+    "QG Vila Olímpia",
+    "Tavares Cabral 170",
+    "Superatacados Public",
   ],
 
   nav: [

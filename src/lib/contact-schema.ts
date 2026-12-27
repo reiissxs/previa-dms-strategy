@@ -1,6 +1,6 @@
 import { isValidEmail, isValidPhone } from "./phone";
 
-export const SERVICES = ["Execução", "Manutenção", "Comissionamento", "Ainda não sei / Outro"] as const;
+export const SERVICES = ["Montagem", "Manutenção", "Inspeção", "Ensaios", "Comissionamento", "Consultoria", "ART / Documentação", "Ainda não sei / Outro"] as const;
 
 export type ContactPayload = {
   name: string;

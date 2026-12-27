@@ -45,7 +45,7 @@ export function Contact() {
                   <dt className="tech-label mb-2 text-grafite/60">WhatsApp</dt>
                   <dd>
                     <a href={getDirectContactHref()} target="_blank" rel="noopener noreferrer" className="link-line font-medium text-grafite">
-                      Iniciar conversa ↗
+                      {siteConfig.contact.phoneDisplay} ↗
                     </a>
                   </dd>
                 </div>

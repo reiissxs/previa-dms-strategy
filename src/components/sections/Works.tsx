@@ -3,6 +3,7 @@ import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Plus } from "lucide-react";
 import { projects, type Project } from "@/content/projects";
+import { siteConfig } from "@/config/site";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { useIsoLayoutEffect, useMediaQuery } from "@/lib/hooks";
 import { RevealScope, Lines } from "@/components/ui/RevealScope";
@@ -155,7 +156,7 @@ export function Works() {
             </h2>
           </div>
           <p className="max-w-[26rem] text-sm leading-relaxed text-grafite/60" data-reveal="fade">
-            Registros de trabalhos executados pela DMS Strategy em campo, ao lado de aplicações típicas de barramento blindado representadas por imagens ilustrativas (identificadas).
+            Registros de trabalhos executados pela DMS Strategy em campo. Imagens apresentadas sem atribuição de obra quando não confirmada.
           </p>
         </div>
       </RevealScope>
@@ -207,6 +208,26 @@ export function Works() {
           </div>
         </div>
       </div>
+
+      {/* Histórico */}
+      <RevealScope className="container-dms pb-[var(--section-y)] lg:pt-[calc(var(--section-y)*0.6)]">
+        <div className="grid gap-10 border-t border-grafite/10 pt-12 lg:grid-cols-12 lg:gap-10">
+          <div className="lg:col-span-4">
+            <p className="eyebrow mb-6 text-roxo" data-reveal="fade">Histórico</p>
+            <h3 className="text-[clamp(1.7rem,1.1rem+1.8vw,2.6rem)] font-semibold leading-[1.05] tracking-[-0.035em] text-grafite" data-reveal="fade">
+              Obras e frentes no histórico da DMS.
+            </h3>
+          </div>
+          <ul className="grid sm:grid-cols-2 lg:col-span-7 lg:col-start-6" data-reveal="stagger">
+            {siteConfig.workHistory.map((w, i) => (
+              <li key={w} className="flex items-baseline gap-4 border-b border-grafite/10 py-4 sm:pr-6">
+                <span className="tech-label w-6 text-roxo">{String(i + 1).padStart(2, "0")}</span>
+                <span className="text-lg font-medium tracking-[-0.01em] text-grafite md:text-xl">{w}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </RevealScope>
 
       <ProjectViewer project={open} onClose={() => setOpen(null)} />
     </section>

@@ -30,7 +30,7 @@ export function Solutions() {
             </h2>
           </div>
           <p className="max-w-[24rem] text-sm leading-relaxed text-white/55 lg:text-right" data-reveal="fade">
-            Três frentes de atuação para acompanhar o ciclo de vida do sistema de barramento blindado.
+            Atuação especializada em barramento blindado, do recebimento e conferência à documentação de entrega.
           </p>
         </div>
 
@@ -56,11 +56,11 @@ export function Solutions() {
                       onClick={() => setActive(i)}
                       onPointerEnter={(e) => e.pointerType === "mouse" && setActive(i)}
                       onFocus={() => setActive(i)}
-                      className="group flex w-full items-center gap-4 py-7 text-left md:gap-8 md:py-9"
+                      className="group flex w-full items-center gap-4 py-5 text-left md:gap-8 md:py-6"
                     >
                       <span className={`tech-label w-8 shrink-0 transition-colors duration-500 ${isActive ? "text-violeta" : "text-white/55"}`}>{s.index}</span>
                       <span
-                        className={`min-w-0 flex-1 text-[clamp(1.75rem,0.9rem+3.6vw,4.4rem)] font-semibold leading-none tracking-[-0.045em] transition-all duration-500 ease-[var(--ease-out-expo)] ${
+                        className={`min-w-0 flex-1 text-[clamp(1.6rem,0.9rem+2.6vw,3.3rem)] font-semibold leading-none tracking-[-0.045em] transition-all duration-500 ease-[var(--ease-out-expo)] ${
                           isActive ? "translate-x-0 text-white" : "text-white/40 group-hover:translate-x-2 group-hover:text-white/70"
                         }`}
                       >
@@ -97,6 +97,9 @@ export function Solutions() {
                             </li>
                           ))}
                         </ul>
+          <p className="text-sm leading-relaxed text-white/55 lg:col-span-6 lg:row-start-2" data-reveal="fade">
+            Atuação especializada em barramento blindado. Execução civil não faz parte do escopo da DMS.
+          </p>
                         <div className="mt-8">
                           <Button href="#contato" variant="primary-dark" size="sm" data-service={s.id} onClick={() => window.dispatchEvent(new CustomEvent("dms:service", { detail: s.title }))}>
                             Solicitar orçamento <Arrow />
@@ -148,7 +151,7 @@ export function Solutions() {
                       </span>
                     ))}
                   </span>
-                  <span className="tech-label mb-3 text-white/60">/ 03</span>
+                  <span className="tech-label mb-3 text-white/60">/ {String(solutions.length).padStart(2, "0")}</span>
                 </div>
                 <span className="tech-label absolute right-6 top-6 z-[4] text-white/55">{current.illustrative ? "Imagem ilustrativa" : "Registro de obra"}</span>
               </div>

@@ -51,10 +51,14 @@ const orgJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
   name: siteConfig.name,
+  legalName: siteConfig.legalName,
+  slogan: siteConfig.slogan,
   url: siteConfig.url,
+  email: siteConfig.contact.email,
+  telephone: `+${siteConfig.contact.whatsapp}`,
   logo: `${siteConfig.url}/brand/dms-strategy-logo.png`,
   description: siteConfig.description,
-  knowsAbout: ["Barramento blindado", "Busway", "Instalações elétricas"],
+  knowsAbout: ["Barramento blindado", "Busway", "Instalações elétricas", "Comissionamento", "Ensaios de isolamento"],
   sameAs: [siteConfig.social.instagram.url],
 };
 

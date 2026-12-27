@@ -55,15 +55,16 @@ Sem integração configurada, a API responde `503 not_configured` e o usuário v
 WhatsApp: defina `NEXT_PUBLIC_WHATSAPP_NUMBER` (só dígitos, com 55 + DDD). Sem ele, “Falar com um especialista” abre o Instagram oficial.
 
 ## Imagens
-Todas as imagens atuais são **renderizações 3D próprias** (geradas pelo RenderLab a partir do modelo procedural), rotuladas no site como “Imagem ilustrativa”. Nenhuma obra foi atribuída à empresa. Para trocar por fotos reais: coloque os arquivos em `public/images/` e atualize `projects.ts` com `illustrative: false`.
+As fotos de Obras, Soluções, Empresa e Método são registros reais enviados pela DMS (`public/images/obras/`) e aparecem como “Registro de obra”, sem atribuição de obra quando não confirmada. Os textos de serviços, Método DMS, controle técnico, fabricantes, capacidade, histórico de obras, diferenciais e contatos vêm do portfólio institucional 2026. As renderizações 3D restantes (hero, vista explodida) seguem identificadas como ilustrativas.
 
 ## Informações comerciais pendentes
-- [ ] WhatsApp comercial e e-mail de contato
+- [x] WhatsApp comercial e e-mail de contato (portfólio 2026; podem ser sobrescritos por variáveis de ambiente)
 - [ ] Credenciais de envio (Resend) ou URL de webhook
 - [ ] Domínio definitivo (`NEXT_PUBLIC_SITE_URL`)
-- [ ] Razão social, CNPJ, endereço / região de atuação (rodapé, política de privacidade e JSON-LD)
-- [ ] Fotos reais de obras, com nome, localização e serviço executado (e autorização)
-- [ ] Logotipos oficiais da CCR e da Rocontec com autorização de uso (hoje em composição tipográfica)
+- [x] Razão social (DMS Strategy Inovação & Qualidade Ltda.)
+- [ ] CNPJ, endereço / região de atuação (rodapé, política de privacidade e JSON-LD)
+- [ ] Nome e localização de cada obra nas fotos (hoje “Registro de campo”)
+- [ ] Logotipos de MMA Instalações e Sanhidrel Engekit (hoje monogramas); logos dos demais vieram de prints do Instagram
 - [ ] Revisão jurídica da Política de Privacidade (encarregado/DPO)
 - [ ] Validação dos textos dos pilares e diferenciais pela empresa
 

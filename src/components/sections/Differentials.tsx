@@ -9,11 +9,12 @@ import { Symbol } from "@/components/brand/Logo";
 const SymbolScene = dynamic(() => import("@/components/three/SymbolScene"), { ssr: false });
 
 const ITEMS = [
-  { t: "Especialização em barramentos blindados", d: "Foco dedicado a sistemas de barramento blindado (Busway)." },
-  { t: "Acompanhamento técnico", d: "Presença técnica ao longo das etapas de instalação, manutenção e comissionamento." },
-  { t: "Planejamento de execução", d: "Atividades organizadas em sintonia com o cronograma e as frentes da obra." },
-  { t: "Atenção à segurança", d: "Cuidado com as condições de trabalho em cada intervenção." },
-  { t: "Compromisso com cada etapa", d: "Da instalação à entrada em operação do sistema." },
+  { t: "Especialização", d: "Foco em barramento blindado e nas rotinas que envolvem sua montagem e manutenção." },
+  { t: "Campo + documentação", d: "A execução é acompanhada por registros e documentação técnica." },
+  { t: "Controle", d: "Inspeção, identificação, torque e ensaios integram o processo." },
+  { t: "Proximidade", d: "Atuação próxima à equipe de obra para acompanhar necessidades e interferências." },
+  { t: "Padronização", d: "Procedimentos e sequência de execução orientam a rotina de campo." },
+  { t: "Qualidade", d: "A entrega considera montagem, controle e fechamento técnico." },
 ];
 
 export function Differentials() {

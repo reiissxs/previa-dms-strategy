@@ -11,7 +11,13 @@ export function Clients() {
       {list.map((c, i) => (
         <li key={`${c.name}-${i}`} className="flex w-[9.5rem] shrink-0 flex-col items-center gap-4 text-center md:w-[12rem]">
           <span className="relative block size-20 overflow-hidden rounded-full shadow-[0_10px_30px_-12px_rgba(15,12,19,0.35)] ring-1 ring-grafite/10 md:size-28">
-            <Image src={c.logo} alt={hidden || i >= siteConfig.clients.length ? "" : `Logotipo ${c.name}`} fill sizes="112px" className="object-cover" />
+            {c.logo ? (
+              <Image src={c.logo} alt={hidden || i >= siteConfig.clients.length ? "" : `Logotipo ${c.name}`} fill sizes="112px" className="object-cover" />
+            ) : (
+              <span aria-hidden="true" className="grid size-full place-items-center bg-[radial-gradient(circle_at_30%_25%,#8b3fd1,#481578)] text-lg font-bold tracking-[-0.02em] text-white md:text-2xl">
+                {c.monogram}
+              </span>
+            )}
           </span>
           <span className="text-sm font-medium leading-tight text-grafite/80 md:text-base">{c.name}</span>
         </li>

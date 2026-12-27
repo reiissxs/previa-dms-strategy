@@ -7,6 +7,7 @@ import { About } from "@/components/sections/About";
 import { Solutions } from "@/components/sections/Solutions";
 import { Works } from "@/components/sections/Works";
 import { Clients } from "@/components/sections/Clients";
+import { Method } from "@/components/sections/Method";
 import { Differentials } from "@/components/sections/Differentials";
 import { Contact } from "@/components/sections/Contact";
 
@@ -19,6 +20,7 @@ export default function Home() {
         <HeroExperience />
         <About />
         <Solutions />
+        <Method />
         <Clients />
         <Works />
         <Differentials />
