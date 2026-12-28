@@ -65,7 +65,7 @@ export const siteConfig = {
   workHistory: [
     "Baronesa",
     "Alameda Itu",
-    "YAP Pinheiros",
+    "YEP Pinheiros",
     "Esquina Jardim",
     "Praça Mooca",
     "Angélica",
@@ -73,6 +73,18 @@ export const siteConfig = {
     "QG Vila Olímpia",
     "Tavares Cabral 170",
     "Superatacados Public",
+    "Most Moema",
+    "Jerônimo",
+    "Jota",
+    "Gamaro",
+    "Pompeia",
+    "Maracantins",
+    "Barroco",
+    "SOUE Nahas",
+    "Camino",
+    "Vereador José Diniz",
+    "By Side Barra Funda",
+    "Chácara Klabin",
   ],
 
   nav: [

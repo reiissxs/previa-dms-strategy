@@ -218,11 +218,11 @@ export function Works() {
               Obras e frentes no histórico da DMS.
             </h3>
           </div>
-          <ul className="grid sm:grid-cols-2 lg:col-span-7 lg:col-start-6" data-reveal="stagger">
+          <ul className="grid grid-cols-2 gap-x-4 sm:gap-x-8 lg:col-span-7 lg:col-start-6" data-reveal="stagger">
             {siteConfig.workHistory.map((w, i) => (
-              <li key={w} className="flex items-baseline gap-4 border-b border-grafite/10 py-4 sm:pr-6">
-                <span className="tech-label w-6 text-roxo">{String(i + 1).padStart(2, "0")}</span>
-                <span className="text-lg font-medium tracking-[-0.01em] text-grafite md:text-xl">{w}</span>
+              <li key={w} className="flex min-w-0 items-baseline gap-2 border-b border-grafite/10 py-3 sm:gap-4 md:py-4">
+                <span className="tech-label w-5 shrink-0 text-[0.6rem] text-roxo sm:w-6 sm:text-xs">{String(i + 1).padStart(2, "0")}</span>
+                <span className="min-w-0 text-[0.95rem] font-medium leading-snug tracking-[-0.01em] text-grafite sm:text-lg md:text-xl">{w}</span>
               </li>
             ))}
           </ul>
