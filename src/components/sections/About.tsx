@@ -102,10 +102,18 @@ export function About() {
           </div>
           <div className="lg:col-span-6 lg:col-start-7">
             <p className="tech-label mb-5 text-white/55">Fabricantes com experiência de campo</p>
-            <ul className="grid grid-cols-2 border-t border-white/10 sm:grid-cols-3" data-reveal="stagger">
+            <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4" data-reveal="stagger">
               {siteConfig.manufacturers.map((m) => (
-                <li key={m} className="border-b border-white/10 py-5 pr-4 text-lg font-semibold tracking-[-0.02em] md:text-xl">
-                  {m}
+                <li key={m.name} className="group flex flex-col gap-3">
+                  <div className="relative grid aspect-[3/2] place-items-center rounded-[6px] bg-white p-4 transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:-translate-y-1">
+                    <div className="relative h-full w-full">
+                      <Image src={m.logo} alt={`Logotipo ${m.name}`} fill sizes="(max-width: 640px) 45vw, 180px" className="object-contain" />
+                    </div>
+                  </div>
+                  <span className="text-sm font-medium leading-tight text-white/85">
+                    {m.name}
+                    {m.group && <span className="block text-xs font-normal text-white/45">{m.group}</span>}
+                  </span>
                 </li>
               ))}
             </ul>

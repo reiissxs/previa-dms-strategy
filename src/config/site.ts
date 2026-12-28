@@ -50,8 +50,16 @@ export const siteConfig = {
     { name: "Sanhidrel Engekit", logo: null, monogram: "SE" },
   ] as { name: string; logo: string | null; monogram?: string }[],
 
-  /** Fabricantes com experiência de campo (montagem de diferentes marcas). */
-  manufacturers: ["XBAR System", "Helzin", "Novemp", "Grupo GIMI", "Maxbar", "Vepan"],
+  /** Fabricantes de barramento blindado com experiência de campo (áudio do responsável + portfólio 2026; logos dos sites oficiais). */
+  manufacturers: [
+    { name: "GIMI Pogliano", group: "Grupo GIMI", logo: "/images/fabricantes/gimi-pogliano.webp" },
+    { name: "XBAR System", logo: "/images/fabricantes/xbar-system.webp" },
+    { name: "Helzin Solutions", logo: "/images/fabricantes/helzin.webp" },
+    { name: "Maxbar", logo: "/images/fabricantes/maxbar.webp" },
+    { name: "Novemp", logo: "/images/fabricantes/novemp.webp" },
+    { name: "Megabarre", logo: "/images/fabricantes/megabarre.webp" },
+    { name: "Vepan", logo: "/images/fabricantes/vepan.webp" },
+  ] as { name: string; group?: string; logo: string }[],
 
   /** Obras e frentes citadas no histórico da DMS (portfólio 2026). */
   workHistory: [
