@@ -199,7 +199,7 @@ export function HeroExperience() {
         {/* ── Etapa 03 — Vista explodida ── */}
         <div className="s3 pointer-events-none absolute inset-x-0 top-[calc(var(--header-h)+4vh)] z-10 text-white">
           {/* fundo para leitura no mobile (o equipamento fica abaixo do texto) */}
-          <div aria-hidden="true" className="absolute inset-x-0 -top-[30vh] bottom-[-8vh] -z-10 bg-[linear-gradient(180deg,rgba(15,12,19,0.96)_60%,rgba(15,12,19,0))] md:hidden" />
+          <div aria-hidden="true" className="s-fade absolute inset-x-0 -top-[30vh] bottom-[-8vh] -z-10 opacity-0 bg-[linear-gradient(180deg,rgba(15,12,19,0.96)_60%,rgba(15,12,19,0))] md:hidden" />
           <div className="container-dms flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div>
               <p className="s-fade tech-label mb-4 text-violeta">03 — Vista explodida</p>
