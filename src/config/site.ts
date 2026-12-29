@@ -46,8 +46,10 @@ export const siteConfig = {
     { name: "CCR Engenharia", logo: "/images/parceiros/ccr.webp" },
     { name: "P4 Engenharia", logo: "/images/parceiros/p4.webp" },
     { name: "REM Construtora", logo: "/images/parceiros/rem.webp" },
-    { name: "MMA Instalações", logo: null, monogram: "MMA" },
-    { name: "Sanhidrel Engekit", logo: null, monogram: "SE" },
+    { name: "MMA Instalações", logo: "/images/parceiros/mma.webp" },
+    { name: "Sanhidrel Engekit", logo: "/images/parceiros/sanhidrel.webp" },
+    { name: "OMA Condomínios", logo: "/images/parceiros/oma.webp" },
+    { name: "Trisul", logo: "/images/parceiros/trisul.webp" },
   ] as { name: string; logo: string | null; monogram?: string }[],
 
   /** Fabricantes de barramento blindado com experiência de campo (áudio do responsável + portfólio 2026; logos dos sites oficiais). */
@@ -72,7 +74,7 @@ export const siteConfig = {
     "ISA Brooklin",
     "QG Vila Olímpia",
     "Tavares Cabral 170",
-    "Superatacados Public",
+    "Melo Alves",
     "Most Moema",
     "Jerônimo",
     "Jota",

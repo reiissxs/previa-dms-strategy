@@ -198,6 +198,8 @@ export function HeroExperience() {
 
         {/* ── Etapa 03 — Vista explodida ── */}
         <div className="s3 pointer-events-none absolute inset-x-0 top-[calc(var(--header-h)+4vh)] z-10 text-white">
+          {/* fundo para leitura no mobile (o equipamento fica abaixo do texto) */}
+          <div aria-hidden="true" className="absolute inset-x-0 -top-[30vh] bottom-[-8vh] -z-10 bg-[linear-gradient(180deg,rgba(15,12,19,0.96)_60%,rgba(15,12,19,0))] md:hidden" />
           <div className="container-dms flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div>
               <p className="s-fade tech-label mb-4 text-violeta">03 — Vista explodida</p>
@@ -206,14 +208,14 @@ export function HeroExperience() {
                 <span className="line-mask"><span className="line-inner">e controle.</span></span>
               </h2>
             </div>
-            <p className="s-fade max-w-[22rem] text-xs leading-relaxed text-white/45 md:text-right">
+            <p className="s-fade max-w-[22rem] text-sm leading-relaxed text-white/80 md:text-right md:text-xs md:text-white/70">
               Representação ilustrativa dos componentes de um barramento blindado. Não constitui projeto executivo nem especificação de fabricante.
             </p>
           </div>
           {/* lista para leitores de tela e mobile */}
           <ol className="s-fade container-dms mt-6 grid grid-cols-2 gap-x-6 gap-y-2 md:hidden">
             {["Estrutura metálica", "Condutores de cobre", "Isolamento", "Elementos de fixação"].map((t, i) => (
-              <li key={t} className="tech-label flex gap-2 text-white/70">
+              <li key={t} className="tech-label flex gap-2 text-white">
                 <span className="text-violeta">0{i + 1}</span>
                 {t}
               </li>

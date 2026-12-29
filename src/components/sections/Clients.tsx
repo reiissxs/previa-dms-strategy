@@ -5,7 +5,7 @@ import { RevealScope, Lines } from "@/components/ui/RevealScope";
 /** Esteira contínua com os clientes e parceiros da DMS Strategy. */
 export function Clients() {
   // repetido para que cada grupo seja mais largo que telas grandes (sem vão na emenda)
-  const list = [...siteConfig.clients, ...siteConfig.clients];
+  const list = siteConfig.clients.length >= 10 ? [...siteConfig.clients] : [...siteConfig.clients, ...siteConfig.clients];
   const Track = ({ hidden = false }: { hidden?: boolean }) => (
     <ul className="marquee-group" aria-hidden={hidden || undefined}>
       {list.map((c, i) => (
