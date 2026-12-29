@@ -61,7 +61,7 @@ export function Differentials() {
       <div className="container-dms relative grid gap-8 lg:grid-cols-12">
         {/* símbolo 3D */}
         <div className="relative lg:col-span-6">
-          <div ref={stage} className="relative h-[62svh] min-h-[340px] lg:sticky lg:top-0 lg:h-[100svh]">
+          <div ref={stage} className="relative h-[46svh] min-h-[300px] lg:sticky lg:top-0 lg:h-[100svh]">
             {webgl === "yes" && mounted ? (
               <SymbolScene progress={progress} active={inView} mobile={mobile} />
             ) : webgl === "no" ? (

@@ -41,7 +41,7 @@
   --radius-md: 12px;
   --radius-lg: 22px;
   --gutter: clamp(1.25rem, 0.6rem + 3vw, 3.5rem);
-  --section-y: clamp(6rem, 3.5rem + 9vw, 12rem);
+  --section-y: clamp(4.5rem, 3rem + 7vw, 12rem);
   --header-h: 84px;
   --dur-micro: 260ms;
   --dur-reveal: 900ms;

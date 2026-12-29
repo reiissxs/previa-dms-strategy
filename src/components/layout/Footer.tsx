@@ -21,15 +21,15 @@ export function Footer() {
   return (
     <footer data-theme="dark" className="relative overflow-clip bg-preto text-white">
       <div className="container-dms pt-24 md:pt-32">
-        <div className="grid gap-14 md:grid-cols-12">
-          <div className="md:col-span-4">
+        <div className="grid grid-cols-2 gap-x-8 gap-y-12 lg:grid-cols-12 lg:gap-14">
+          <div className="col-span-2 lg:col-span-4">
             <Logo tone="light" className="h-10 w-auto" />
             <p className="mt-6 max-w-[18rem] text-sm leading-relaxed text-white/45">
               {siteConfig.slogan}
             </p>
             <p className="tech-label mt-4 text-white/40">{siteConfig.motto}</p>
           </div>
-          <nav aria-label="Rodapé — institucional" className="md:col-span-2 md:col-start-6">
+          <nav aria-label="Rodapé — institucional" className="lg:col-span-2 lg:col-start-6">
             <p className="tech-label mb-5 text-white/55">Navegação</p>
             <ul className="space-y-3 text-sm">
               {siteConfig.nav.map((n) => (
@@ -39,7 +39,7 @@ export function Footer() {
               ))}
             </ul>
           </nav>
-          <div className="md:col-span-2">
+          <div className="lg:col-span-2">
             <p className="tech-label mb-5 text-white/55">Soluções</p>
             <ul className="space-y-3 text-sm">
               {solutions.map((s) => (
@@ -49,7 +49,7 @@ export function Footer() {
               ))}
             </ul>
           </div>
-          <div className="md:col-span-3">
+          <div className="col-span-2 sm:col-span-2 lg:col-span-3">
             <p className="tech-label mb-5 text-white/55">Contato</p>
             <ul className="space-y-3 text-sm">
               <li>
@@ -64,7 +64,7 @@ export function Footer() {
               )}
               {siteConfig.contact.email && (
                 <li>
-                  <a href={`mailto:${siteConfig.contact.email}`} className="link-line text-white/70 hover:text-white">{siteConfig.contact.email}</a>
+                  <a href={`mailto:${siteConfig.contact.email}`} className="link-line break-all text-white/70 hover:text-white">{siteConfig.contact.email}</a>
                 </li>
               )}
               <li>

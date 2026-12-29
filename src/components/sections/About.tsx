@@ -33,7 +33,7 @@ export function About() {
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-5">
             <h2 id="empresa-title" className="headline text-[length:var(--text-h2)] text-grafite">
-              <Lines lines={["Engenharia", "especializada em", <span key="g" className="text-roxo">barramento blindado.</span>]} />
+              <Lines lines={["Engenharia", "especializada", <span key="g1" className="text-roxo">em barramento</span>, <span key="g2" className="text-roxo">blindado.</span>]} />
             </h2>
             <div className="mt-10 max-w-[30rem] space-y-5 text-[length:var(--text-lead)] leading-relaxed text-grafite/70 md:mt-14">
               <p data-reveal="fade">

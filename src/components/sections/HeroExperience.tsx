@@ -146,7 +146,7 @@ export function HeroExperience() {
         {/* ── Etapa 00 — Hero ── */}
         <div className="hero-copy pointer-events-none absolute inset-0 z-10">
           <div className="container-dms flex h-full flex-col justify-start pt-[calc(var(--header-h)+3.5vh)] md:justify-center md:pt-[var(--header-h)]">
-            <div className="pointer-events-auto max-w-[640px] md:w-[50%] md:max-w-[720px]">
+            <div className="pointer-events-auto max-w-[640px] md:w-[60%] md:max-w-[720px] lg:w-[50%]">
               <p className="hero-fade eyebrow mb-5 flex items-center gap-3 text-roxo max-md:text-[0.625rem] max-md:tracking-[0.2em] md:mb-8">
                 <span className="inline-block h-px w-8 bg-roxo" />
                 Engenharia elétrica especializada
